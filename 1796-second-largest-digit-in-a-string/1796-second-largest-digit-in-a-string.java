@@ -2,15 +2,24 @@ import java.util.TreeSet;
 class Solution {
     public int secondHighest(String s) {
         
-        TreeSet<Integer> set = new TreeSet<>();
-        for(int i = 0 ; i < s.length() ; i++){
-            if(s.charAt(i) >= '0' && s.charAt(i) <= '9'){
-                set.add(s.charAt(i)-'0');
+        int highest = -1;
+        int sechighest = -1;
+        for(char ch : s.toCharArray()){
+
+            if(ch >= 'a' && ch <= 'z'){
+                continue;
+            }
+            int digit = ch - '0';
+            if(digit > highest){
+                sechighest = highest;
+                highest = digit;
+            }else if(digit == highest){
+
+            }
+            else if(digit > sechighest){
+                sechighest = digit;
             }
         }
-        if(set.size() < 2){
-            return -1;
-        }
-        return set.lower(set.last());
+        return sechighest;
     }
 }
